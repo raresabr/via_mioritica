@@ -44,12 +44,12 @@ class OfflineOnboardingSheet extends StatelessWidget {
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                color: AppColors.sun.withValues(alpha: 0.18),
+                color: AppColors.green.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.download_for_offline_rounded,
-                color: AppColors.sun600,
+                color: AppColors.green,
                 size: 34,
               ),
             ),
@@ -64,6 +64,10 @@ class OfflineOnboardingSheet extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.green,
+                  foregroundColor: AppColors.cream,
+                ),
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text(S.offlineOnboardingButton),
               ),

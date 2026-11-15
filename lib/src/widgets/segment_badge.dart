@@ -7,7 +7,7 @@ import '../utils/app_colors.dart';
 /// of a plain color-only dot/strip. Used everywhere a segment's color is
 /// shown on its own (legend, stage cards, stage detail/map headers), so
 /// segments stay distinguishable for users who can't reliably tell
-/// #870203 (dark red) apart from #000000 (black) by hue alone.
+/// #8D1010 (red) apart from #211D17 (charcoal) by hue alone.
 class SegmentBadge extends StatelessWidget {
   final int order;
   final double size;

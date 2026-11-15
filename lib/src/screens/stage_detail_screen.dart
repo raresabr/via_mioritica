@@ -12,6 +12,7 @@ import '../utils/app_colors.dart';
 import '../utils/app_strings.dart';
 import '../utils/app_theme.dart';
 import '../widgets/design.dart';
+import '../widgets/difficulty_guide_sheet.dart';
 import '../widgets/offline_download_card.dart';
 import '../widgets/poi_card.dart';
 import '../widgets/segment_badge.dart';
@@ -179,9 +180,13 @@ class _StageDetailBody extends ConsumerWidget {
                                 SegmentBadge(order: stage.order, size: 28),
                                 const SizedBox(width: 10),
                                 Flexible(
-                                  child: Eyebrow(
-                                    stage.difficulty,
-                                    color: AppColors.sun,
+                                  child: GestureDetector(
+                                    onTap: () =>
+                                        DifficultyGuideSheet.show(context),
+                                    child: Eyebrow(
+                                      stage.difficulty,
+                                      color: AppColors.sun,
+                                    ),
                                   ),
                                 ),
                               ],

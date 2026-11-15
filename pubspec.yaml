@@ -110,6 +110,8 @@ flutter:
     - assets/images/splash.webp
     - assets/images/stagline-logo.svg
     - assets/images/placeholders/
+    - assets/images/stages/
+    - assets/images/home_hero.webp
     - .env
 
   # An image asset can refer to one or more resolution-specific "variants", see

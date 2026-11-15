@@ -6,14 +6,14 @@ import '../utils/app_strings.dart';
 import '../utils/app_theme.dart';
 import '../widgets/design.dart';
 import '../widgets/offline_onboarding_sheet.dart';
-import 'about_screen.dart';
 import 'full_trail_map_screen.dart';
+import 'home_screen.dart';
+import 'more_screen.dart';
 import 'photo_gallery_screen.dart';
-import 'recommendations_screen.dart';
 import 'stages_list_screen.dart';
 
-/// Root 5-tab bottom navigation (Faza 8): Despre Noi / Hartă traseu /
-/// Recomandări practice / Ghidul Călătorului / Album foto.
+/// Root 5-tab bottom navigation: Acasă / Hartă / Etape (Ghid) / Album /
+/// Mai mult (Recomandări, Despre, Politica de confidențialitate).
 class RootNavScreen extends StatefulWidget {
   const RootNavScreen({super.key});
 
@@ -22,15 +22,22 @@ class RootNavScreen extends StatefulWidget {
 }
 
 class _RootNavScreenState extends State<RootNavScreen> {
+  static const _tabMap = 1;
   int _index = 0;
 
-  static const _screens = [
-    AboutScreen(),
-    FullTrailMapScreen(),
-    RecommendationsScreen(),
-    StagesListScreen(),
-    PhotoGalleryScreen(),
+  List<Widget> get _screens => [
+    HomeScreen(onOpenTrail: () => _select(_tabMap)),
+    const FullTrailMapScreen(),
+    const StagesListScreen(),
+    const PhotoGalleryScreen(),
+    const MoreScreen(),
   ];
+
+  void _select(int i) {
+    if (i == _index) return;
+    HapticFeedback.selectionClick();
+    setState(() => _index = i);
+  }
 
   @override
   void initState() {
@@ -47,14 +54,7 @@ class _RootNavScreenState extends State<RootNavScreen> {
     return Scaffold(
       extendBody: true,
       body: IndexedStack(index: _index, children: _screens),
-      bottomNavigationBar: _GlassNavBar(
-        index: _index,
-        onChanged: (i) {
-          if (i == _index) return;
-          HapticFeedback.selectionClick();
-          setState(() => _index = i);
-        },
-      ),
+      bottomNavigationBar: _GlassNavBar(index: _index, onChanged: _select),
     );
   }
 }
@@ -67,22 +67,18 @@ class _NavItem {
 }
 
 const _navItems = [
-  _NavItem(Icons.info_outline_rounded, Icons.info_rounded, S.navDespreNoiShort),
+  _NavItem(Icons.home_outlined, Icons.home_rounded, S.navHome),
   _NavItem(Icons.map_outlined, Icons.map_rounded, S.navHartaTraseuShort),
-  _NavItem(
-    Icons.checklist_rounded,
-    Icons.checklist_rtl_rounded,
-    S.navRecomandariShort,
-  ),
   _NavItem(Icons.hiking_rounded, Icons.hiking_rounded, S.navGhidShort),
   _NavItem(
     Icons.photo_library_outlined,
     Icons.photo_library_rounded,
     S.navAlbumShort,
   ),
+  _NavItem(Icons.menu_rounded, Icons.menu_rounded, S.navMore),
 ];
 
-/// Floating frosted-glass tab bar with a sliding sun-coloured pill; the
+/// Floating frosted-glass tab bar with a sliding red pill; the
 /// active tab expands to reveal its label.
 class _GlassNavBar extends StatelessWidget {
   final int index;
@@ -101,7 +97,7 @@ class _GlassNavBar extends StatelessWidget {
         radius: 34,
         blur: 28,
         dark: true,
-        fillOpacity: 0.62,
+        fillOpacity: 0.84,
         height: 64,
         padding: const EdgeInsets.all(6),
         child: LayoutBuilder(
@@ -124,11 +120,11 @@ class _GlassNavBar extends StatelessWidget {
                   width: active,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: AppColors.sun,
+                      color: AppColors.green,
                       borderRadius: BorderRadius.circular(28),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.sun.withValues(alpha: 0.35),
+                          color: AppColors.green.withValues(alpha: 0.45),
                           blurRadius: 16,
                           offset: const Offset(0, 4),
                         ),
@@ -174,8 +170,8 @@ class _NavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected
-        ? AppColors.night
-        : Colors.white.withValues(alpha: 0.72);
+        ? AppColors.cream
+        : Colors.white.withValues(alpha: 0.78);
     return Semantics(
       button: true,
       selected: selected,
@@ -213,7 +209,7 @@ class _NavButton extends StatelessWidget {
                               fontFamily: AppFonts.body,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.night,
+                              color: AppColors.cream,
                             ),
                           ),
                         )

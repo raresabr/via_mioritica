@@ -5,6 +5,7 @@ import '../models/stage_model.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_strings.dart';
 import '../utils/app_theme.dart';
+import '../utils/difficulty.dart';
 import 'design.dart';
 import 'segment_badge.dart';
 
@@ -27,18 +28,10 @@ class StageCard extends StatelessWidget {
     this.onToggleCompleted,
   });
 
+  // Lightened so the label stays readable over the photo gradient.
   Color _difficultyColor() {
-    switch (stage.difficulty.toLowerCase()) {
-      case 'ușor':
-      case 'usor':
-        return const Color(0xFF9CC46B);
-      case 'mediu':
-        return AppColors.sun;
-      case 'dificil':
-        return const Color(0xFFFF7B72);
-      default:
-        return Colors.white70;
-    }
+    final base = Difficulty.colorOf(stage.difficulty);
+    return Color.lerp(base, Colors.white, 0.35)!;
   }
 
   @override

@@ -34,6 +34,7 @@ class PhotoGalleryScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const ScreenHeader(eyebrow: S.navAlbumShort, title: S.albumTitle),
           stagesAsync.maybeWhen(

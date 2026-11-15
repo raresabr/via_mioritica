@@ -11,7 +11,7 @@ class S {
   static const navDespreNoi = 'Despre Noi';
   static const navHartaTraseu = 'Hartă traseu';
   static const navRecomandari = 'Recomandări';
-  static const navGhid = 'Ghidul Călătorului';
+  static const navGhid = 'Etapele traseului';
   static const navAlbum = 'Album foto';
 
   // UI/UX polish: short, dedicated labels for the 5-tab bottom nav only —
@@ -21,8 +21,20 @@ class S {
   static const navDespreNoiShort = 'Despre';
   static const navHartaTraseuShort = 'Hartă';
   static const navRecomandariShort = 'Recomandări';
-  static const navGhidShort = 'Ghid';
+  static const navGhidShort = 'Etape';
   static const navAlbumShort = 'Album';
+  static const navHome = 'Acasă';
+  static const navMore = 'Mai mult';
+  static const navMoreShort = 'Mai mult';
+
+  // Home
+  static const homeSlogan = 'DRUMUL SPRE RĂDĂCINI';
+  static const homeHeroTagline =
+      'Peste 3.600 km prin istoria, cultura și natura României';
+  static const homeTrailTitle = 'Traseul Via Mioritica';
+  static const homeTrailSubtitle =
+      'Descoperă România pas cu pas, pe cel mai lung traseu cultural și de '
+      'drumeție din țară.';
 
   // Stage list
   static const stageTitleHint = 'Traseu';
@@ -30,6 +42,19 @@ class S {
   static const stageGain = 'Urcare';
   static const stageLoss = 'Coborâre';
   static const stageDifficulty = 'Dificultate';
+  static const difficultyGuideLink = 'Cum se clasifică etapele?';
+  static const difficultyGuideTitle = 'Cum se clasifică o etapă de drumeție?';
+  static const difficultyGuideIntro =
+      'Dificultatea se stabilește pe baza efortului fizic (durată, distanță, '
+      'diferență de nivel) și a dificultății tehnice (tip de teren, '
+      'expunere, pasaje problematice sau riscuri).';
+  static const difficultyGuideFactors =
+      'Alți factori: lungimea totală a etapei, altitudinea și expunerea la '
+      'vreme, starea potecii și accesibilitatea, trecerile prin zone '
+      'sălbatice sau izolate.';
+  static const difficultyGuideDisclaimer =
+      'Praguri orientative propuse pentru Via Mioritica, '
+      'nu clasificare legală.';
   static const stageDuration = 'Durata estimată';
   static const stageKm = 'km';
   static const stageM = 'm';
@@ -145,7 +170,7 @@ class S {
   static const offlineOnboardingBody =
       'În zonele montane semnalul la internet poate lipsi complet. Pentru '
       'a avea harta și traseul GPS disponibile fără conexiune, intră la '
-      'fiecare etapă din "Ghidul Călătorului" și apasă "Descarcă pentru '
+      'fiecare etapă din "Etape" și apasă "Descarcă pentru '
       'offline" din secțiunea "Hartă offline" — înainte de a pleca la '
       'drum.';
   static const offlineOnboardingButton = 'Am înțeles';

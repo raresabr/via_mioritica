@@ -8,6 +8,7 @@ import '../utils/app_colors.dart';
 import '../utils/app_strings.dart';
 import '../utils/app_theme.dart';
 import '../widgets/design.dart';
+import '../widgets/difficulty_guide_sheet.dart';
 import '../widgets/stage_card.dart';
 import 'stage_detail_screen.dart';
 
@@ -132,6 +133,14 @@ class _ProgressSummary extends StatelessWidget {
                         color: AppColors.cream,
                       ),
                     ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: S.difficultyGuideLink,
+                  onPressed: () => DifficultyGuideSheet.show(context),
+                  icon: const Icon(
+                    Icons.info_outline_rounded,
+                    color: AppColors.sun,
                   ),
                 ),
               ],

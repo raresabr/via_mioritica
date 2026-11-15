@@ -20,7 +20,7 @@ class TrailMap extends ConsumerStatefulWidget {
   final LatLng? userLocation;
   final bool compact; // true = small preview card, false = full screen
 
-  /// Segment color (Faza 9: alternating #870203/#000000 per stage), reused
+  /// Segment color (Faza 9: alternating #8D1010/#211D17 per stage), reused
   /// consistently between the full-trail map and this per-stage map/guide.
   /// Falls back to [AppColors.green] if not provided.
   final Color? segmentColor;

@@ -24,7 +24,7 @@ import '../widgets/stages_sheet.dart';
 /// The main map: all of Romania, with every documented stage (GPX) drawn on
 /// it. New stages show up automatically once their GPX is registered in
 /// `stages.json`. Distinct from the per-stage [MapScreen] reached from
-/// "Ghidul Călătorului", which has offline download + live GPS.
+/// "Etape", which has offline download + live GPS.
 class FullTrailMapScreen extends ConsumerStatefulWidget {
   const FullTrailMapScreen({super.key, this.tileProvider});
 
